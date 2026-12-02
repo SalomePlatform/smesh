@@ -30,6 +30,7 @@
 #include <Basics_Utils.hxx>
 
 #include <cstdlib> // getenv, system
+#include <fstream>
 
 #include <boost/filesystem.hpp>
 #include <boost/regex.hpp>

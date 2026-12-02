@@ -42,6 +42,7 @@
 #endif
 #include <fcntl.h>
 #include <array>
+#include <fstream>
 #include <memory>   // unique_ptr
 #include <chrono>
 
