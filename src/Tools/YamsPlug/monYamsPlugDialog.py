@@ -133,9 +133,9 @@ class MonYamsPlugDialog(Ui_YamsPlugDialog,QWidget):
     maFenetre=MonViewText(self,self.commande)
 
   def enregistreResultat(self):
-    from salome.kernel import salome
-    from salome.kernel import SMESH
-    from salome.kernel.salome.kernel import studyedit
+    import salome
+    import SMESH
+    from salome.kernel import studyedit
     from salome.smesh import smeshBuilder
     smesh = smeshBuilder.New()
     
@@ -216,7 +216,7 @@ class MonYamsPlugDialog(Ui_YamsPlugDialog,QWidget):
     save hypothesis in Object Browser outside GEOM ou MESH
     WARNING: at root of Object Browser is not politically correct
     """
-    from salome.kernel import salome
+    import salome
     
     if verbose: print("save hypothesis in Object Browser")
     
@@ -253,9 +253,9 @@ class MonYamsPlugDialog(Ui_YamsPlugDialog,QWidget):
     save hypothesis in Object Browser
     bug: affichage ne marche pas si inclusion dans dans GEOM ou MESH depuis salome 730
     """
-    from salome.kernel import salome
-    from salome.kernel import SMESH
-    from salome.kernel.salome.kernel import studyedit
+    import salome
+    import SMESH
+    from salome.kernel import studyedit
     from salome.smesh import smeshBuilder
     #[PAL issue tracker:issue1871] Les nouveaux objets ne s'affichent pas dans SMESH
     QMessageBox.warning(self, "Save", "waiting for fix: Object Browser will not display hypothesis")
@@ -392,8 +392,8 @@ class MonYamsPlugDialog(Ui_YamsPlugDialog,QWidget):
   def PBLoadHypPressed(self):
     """load hypothesis saved in Object Browser"""
     #QMessageBox.warning(self, "load Object Browser MGSurfOpt hypothesis", "TODO")
-    from salome.kernel import salome
-    from salome.kernel.salome.kernel import studyedit
+    import salome
+    from salome.kernel import studyedit
     from salome.smesh.smeshstudytools import SMeshStudyTools
     from salome.gui import helper as guihelper
     from omniORB import CORBA
@@ -455,8 +455,8 @@ class MonYamsPlugDialog(Ui_YamsPlugDialog,QWidget):
 
   def PBMeshSmeshPressed(self):
     from omniORB import CORBA
-    from salome.kernel import salome
-    from salome.kernel.salome.kernel import studyedit
+    import salome
+    from salome.kernel import studyedit
     from salome.smesh.smeshstudytools import SMeshStudyTools
     from salome.gui import helper as guihelper
     from salome.smesh import smeshBuilder

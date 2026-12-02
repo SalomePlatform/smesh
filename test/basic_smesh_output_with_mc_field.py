@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 
 import sys
-from salome.kernel import salome
+import salome
 
 import unittest
 
@@ -63,8 +63,7 @@ class SMESHExportOfFieldsInMemory(unittest.TestCase):
     ### SMESH component
     ###
 
-    from salome.kernel import SMESH
-    from salome.kernel import  SALOMEDS
+    import  SMESH, SALOMEDS
     from salome.smesh import smeshBuilder
 
     smesh = smeshBuilder.New()
@@ -155,8 +154,7 @@ class SMESHExportOfFieldsInMemory(unittest.TestCase):
     ### SMESH component
     ###
 
-    from salome.kernel import SMESH
-    from salome.kernel import  SALOMEDS
+    import  SMESH, SALOMEDS
     from salome.smesh import smeshBuilder
 
     smesh = smeshBuilder.New()

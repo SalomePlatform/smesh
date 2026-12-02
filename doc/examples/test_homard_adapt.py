@@ -4,11 +4,11 @@ import os.path as osp
 import shutil
 import tempfile
 
-from salome.kernel import salome
+import salome
 salome.salome_init_without_session()
 
 from salome.smesh import smeshBuilder
-from salome.kernel import SMESHHOMARD
+import SMESHHOMARD
 
 smesh = smeshBuilder.New()
 

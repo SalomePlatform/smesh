@@ -2,7 +2,7 @@
 
 # for meshing a box with quadrangles with refinement near vertices
 
-from salome.kernel import salome
+import salome
 salome.salome_init_without_session()
 
 from salome.geom import geomBuilder

@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 
 import sys
-from salome.kernel import salome
+import salome
 
 salome.standalone()
 salome.salome_init()
@@ -129,8 +129,7 @@ for gr in groups:
 ### SMESH component
 ###
 
-from salome.kernel import SMESH
-from salome.kernel import  SALOMEDS
+import  SMESH, SALOMEDS
 from salome.smesh import smeshBuilder
 
 smesh = smeshBuilder.New()

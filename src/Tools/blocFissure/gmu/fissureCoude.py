@@ -23,8 +23,8 @@ import logging
 import os
 import math
 
-from salome.kernel import GEOM
-from salome.kernel import SMESH
+import GEOM
+import SMESH
 
 from . import initLog
 

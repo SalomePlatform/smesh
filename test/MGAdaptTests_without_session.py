@@ -16,12 +16,12 @@ import sys
 import os
 import tempfile
 import shutil
-from salome.kernel import salome
+import salome
 
 salome.standalone()
 salome.salome_init_without_session()
 
-from salome.kernel import SMESH
+import SMESH
 from salome.smesh import smeshBuilder
 smesh = smeshBuilder.New()
 

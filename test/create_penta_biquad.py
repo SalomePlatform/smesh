@@ -1,12 +1,11 @@
 # -*- coding: utf-8 -*-
 
 import sys
-from salome.kernel import salome
+import salome
 
 salome.salome_init_without_session()
 
-from salome.kernel import SMESH
-from salome.kernel import  SALOMEDS
+import  SMESH, SALOMEDS
 from salome.smesh import smeshBuilder
 
 smesh = smeshBuilder.New()

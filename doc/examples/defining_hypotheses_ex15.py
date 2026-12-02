@@ -1,6 +1,6 @@
 # Quadrangle Parameters example 2 (using different types)
 
-from salome.kernel import salome
+import salome
 salome.salome_init_without_session()
 
 from salome.geom import geomBuilder

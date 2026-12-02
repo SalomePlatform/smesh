@@ -52,8 +52,9 @@ def getTestPadderDataDir():
     datadir = os.path.join(PADDERHOME,"tests")
     return datadir
 
-from salome.kernel import MESHJOB # to get the enum constant values
-from salome.kernel.MESHJOB import MeshJobFile, MeshJobFileList
+import MESHJOB # to get the enum constant values
+from MESHJOB import MeshJobFile, MeshJobFileList
+
 DEFAULT_CONCRETE_FILENAME=os.path.join(getTestDataDir(),'concrete.med')
 DEFAULT_STEELBAR_LISTFILENAME=[
     os.path.join(getTestDataDir(),'ferraill.med')
@@ -91,10 +92,10 @@ def getSpadderCatalogFilename():
     return filename
 
 def loadSpadderCatalog():
-    from salome.kernel import salome
+    import salome
     salome.salome_init()
     obj = salome.naming_service.Resolve('/Kernel/ModulCatalog')
-    from salome.kernel import SALOME_ModuleCatalog
+    import SALOME_ModuleCatalog
     catalog = obj._narrow(SALOME_ModuleCatalog.ModuleCatalog)
     if not catalog:
         raise RuntimeError("Can't access module catalog")
@@ -102,6 +103,6 @@ def loadSpadderCatalog():
     filename = getSpadderCatalogFilename()
     catalog.ImportXmlCatalogFile(filename)
 
-    from salome.kernel.salome.kernel import services
+    from salome.kernel import services
     print("The list of SALOME components is now:") 
     print(services.getComponentList())

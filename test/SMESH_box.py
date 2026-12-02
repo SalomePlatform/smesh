@@ -30,17 +30,17 @@
 #==============================================================================
 # Salome geometry and meshing for a box
 #
-from salome.kernel import salome
+import salome
 salome.salome_init()
-from salome.kernel import GEOM
+import GEOM
 from salome.geom import geomBuilder
 geompy = geomBuilder.New()
 
-from salome.kernel import SMESH, SALOMEDS
+import SMESH, SALOMEDS
 from salome.smesh import smeshBuilder
 smesh =  smeshBuilder.New()
 
-from salome.kernel.salome import sg
+from salome import sg
 
 # Plate
 

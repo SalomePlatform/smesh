@@ -19,11 +19,11 @@
 #
 
 import sys
-from salome.kernel import salome
+import salome
 
 salome.salome_init()
 
-from salome.kernel import salome_notebook
+import salome_notebook
 notebook = salome_notebook.notebook
 
 import os
@@ -33,10 +33,10 @@ from blocFissure import gmu
 ### GEOM component
 ###
 
-from salome.kernel import GEOM
+import GEOM
 from salome.geom import geomBuilder
 import math
-from salome.kernel import SALOMEDS
+import SALOMEDS
 
 
 geompy = geomBuilder.New()

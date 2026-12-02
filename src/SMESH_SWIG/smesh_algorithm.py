@@ -21,9 +21,9 @@
 #  Python API for base Mesh_Algorithm class.
 #  This package is a part of SALOME %Mesh module Python API
 
-from salome.kernel import salome
+import salome
 from salome.geom import geomBuilder
-from salome.kernel import SMESH, StdMeshers
+import SMESH, StdMeshers
 
 class Mesh_Algorithm:
     """

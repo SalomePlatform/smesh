@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 
 import sys
-from salome.kernel import salome
+import salome
 
 salome.salome_init_without_session()
 
@@ -9,10 +9,10 @@ salome.salome_init_without_session()
 ### GEOM component
 ###
 
-from salome.kernel import GEOM
+import GEOM
 from salome.geom import geomBuilder
 import math
-from salome.kernel import SALOMEDS
+import SALOMEDS
 
 
 geompy = geomBuilder.New()
@@ -93,8 +93,7 @@ solids = geompy.MakeCompound(polyhedrons, theName="solids")
 ### SMESH component
 ###
 
-from salome.kernel import SMESH
-from salome.kernel import  SALOMEDS
+import  SMESH, SALOMEDS
 from salome.smesh import smeshBuilder
 
 smesh = smeshBuilder.New()

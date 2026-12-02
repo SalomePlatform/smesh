@@ -19,7 +19,7 @@
 #
 """Les groupes des faces débouchantes"""
 
-from salome.kernel import SMESH
+import SMESH
 
 def construitMaillagePipe_c(idisk, \
                             idisklim, nbsegCercle, \

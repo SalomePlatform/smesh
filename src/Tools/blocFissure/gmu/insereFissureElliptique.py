@@ -23,7 +23,7 @@ import os
 
 import logging
 
-from salome.kernel import salome
+import salome
 
 from .partitionBlocDefaut import partitionBlocDefaut
 from .facesVolumesToriques import facesVolumesToriques

@@ -22,7 +22,7 @@
 import logging
 import traceback
 
-from salome.kernel import SMESH
+import SMESH
 
 from .geomsmesh import smesh
 

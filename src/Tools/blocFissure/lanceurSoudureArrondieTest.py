@@ -19,7 +19,7 @@
 #
 
 import sys
-from salome.kernel import salome
+import salome
 
 import os
 from blocFissure import gmu

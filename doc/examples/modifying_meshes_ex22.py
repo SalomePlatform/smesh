@@ -5,10 +5,10 @@
 
 import math
 
-from salome.kernel import salome
+import salome
 salome.salome_init_without_session()
 
-from salome.kernel import SMESH
+import SMESH
 from salome.smesh import smeshBuilder
 
 smesh_builder = smeshBuilder.New()

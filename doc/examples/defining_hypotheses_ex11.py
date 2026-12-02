@@ -1,7 +1,7 @@
 # Projection 1D2D
 # Project triangles from one meshed face to another mesh on the same box
 
-from salome.kernel import salome
+import salome
 salome.salome_init_without_session()
 
 from salome.geom import geomBuilder

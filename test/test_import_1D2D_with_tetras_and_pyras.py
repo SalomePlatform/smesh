@@ -3,7 +3,7 @@
 # test fix bos #33557 Bad pyramids generated
 
 import sys
-from salome.kernel import salome
+import salome
 
 
 #nb_segs_right = 30
@@ -26,10 +26,10 @@ salome.salome_init()
 ### GEOM component
 ###
 
-from salome.kernel import GEOM
+import GEOM
 from salome.geom import geomBuilder
 import math
-from salome.kernel import SALOMEDS
+import SALOMEDS
 
 
 geompy = geomBuilder.New()
@@ -91,8 +91,7 @@ geom_volume = geompy.BasicProperties(Extrusion_2)[2]
 ### SMESH component
 ###
 
-from salome.kernel import SMESH
-from salome.kernel import  SALOMEDS
+import  SMESH, SALOMEDS
 from salome.smesh import smeshBuilder
 
 smesh = smeshBuilder.New()

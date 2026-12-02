@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 
 import sys
-from salome.kernel import salome
+import salome
 import math
 
 salome.salome_init()
 
-from salome.kernel import GEOM
+import GEOM
 from salome.geom import geomBuilder
 
 geompy = geomBuilder.New()
@@ -67,11 +67,10 @@ volumeGEOM = geompy.BasicProperties(tpipe)[2]
 ### SMESH component
 ###
 
-from salome.kernel import SMESH
-from salome.kernel import  SALOMEDS
+import  SMESH, SALOMEDS
 from salome.smesh import smeshBuilder
 
-from salome.kernel.StdMeshers import StdMeshersBuilder
+from salome.StdMeshers import StdMeshersBuilder
 
 smesh = smeshBuilder.New()
 

@@ -27,12 +27,12 @@ import os
 
 import logging
 
-from salome.kernel import salome
+import salome
 from salome.shaper import model
 from salome.smesh import smeshBuilder
 from SketchAPI import *
 import SHAPERSTUDY
-from salome.kernel import SMESH
+import SMESH
 
 from blocFissure import gmu
 from blocFissure.gmu.putName import putName

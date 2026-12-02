@@ -1,14 +1,14 @@
 # -*- coding: utf-8 -*-
 
 import sys
-from salome.kernel import salome
+import salome
 
 salome.salome_init_without_session()
 
-from salome.kernel import GEOM
+import GEOM
 from salome.geom import geomBuilder
 import math
-from salome.kernel import SALOMEDS
+import SALOMEDS
 
 geompy = geomBuilder.New()
 
@@ -23,8 +23,7 @@ geompy.addToStudy( OY, 'OY' )
 geompy.addToStudy( OZ, 'OZ' )
 geompy.addToStudy( Divided_Disk_1, 'Divided Disk_1' )
 
-from salome.kernel import SMESH
-from salome.kernel import  SALOMEDS
+import  SMESH, SALOMEDS
 from salome.smesh import smeshBuilder
 
 smesh = smeshBuilder.New()

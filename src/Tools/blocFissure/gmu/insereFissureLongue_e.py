@@ -22,7 +22,7 @@
 import logging
 import math
 
-from salome.kernel import SMESH
+import SMESH
 from salome.smesh import smeshBuilder
 
 from .geomsmesh import smesh

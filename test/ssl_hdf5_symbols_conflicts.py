@@ -8,11 +8,10 @@ in hdf5 library.
 import inspect
 import os
 
-from salome.kernel import salome
+import salome
 salome.standalone()
 salome.salome_init()
-from salome.kernel import SMESH
-from salome.kernel import  SALOMEDS
+import  SMESH, SALOMEDS
 from salome.smesh import smeshBuilder
 
 smesh = smeshBuilder.New()
@@ -20,6 +19,6 @@ smesh = smeshBuilder.New()
 inputMED = os.path.abspath(os.path.join(os.path.dirname(inspect.getfile(lambda: None)), 'data', 'Mesh_tri.med'))
 
 ([Mesh_tri_1], status) = smesh.CreateMeshesFromMED(inputMED)
-from salome.kernel import SMESH
+import SMESH
 if status != SMESH.DRS_OK:
     raise RuntimeError("Test failed")

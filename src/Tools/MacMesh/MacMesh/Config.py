@@ -51,7 +51,7 @@ except NameError : DirIndex = 0
 
 try : theStudy
 except NameError :
-    from salome.kernel import salome
+    import salome
     salome.salome_init()
     theStudy = salome.myStudy
 

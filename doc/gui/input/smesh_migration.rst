@@ -17,19 +17,19 @@ User Guide.
 
   (*salome_init()* can be invoked safely several times)::
 
-	from salome.kernel import salome
+	import salome
 	salome.salome_init()
 
 * **smesh initialisation** is modified.
 
   The old mode (from dump)::
 
-	from salome.kernel import smesh, SMESH, SALOMEDS
+	import smesh, SMESH, SALOMEDS
 	smesh.SetCurrentStudy(salome.myStudy)
 
   The new mode::
 
-	from salome.kernel import SMESH, SALOMEDS
+	import SMESH, SALOMEDS
 	from salome.smesh import smeshBuilder
 	smesh =  smeshBuilder.New()
 
@@ -91,18 +91,18 @@ User Guide.
 
   For instance::
 
-	from salome.kernel import StdMeshers
-	from salome.kernel import NETGENPlugin
-	from salome.kernel import BLSURFPlugin
-	from salome.kernel import GHS3DPlugin
+	import StdMeshers
+	import NETGENPlugin
+	import BLSURFPlugin
+	import GHS3DPlugin
 	import HexoticPLUGIN
 
   is replaced by:: 
 
-	from salome.kernel.StdMeshers import StdMeshersBuilder
-	from salome.kernel.NETGENPlugin import NETGENPluginBuilder
-	from salome.kernel.BLSURFPlugin import BLSURFPluginBuilder
-	from salome.kernel.GHS3DPlugin import GHS3DPluginBuilder
-	from salome.kernel.HexoticPLUGIN import HexoticPLUGINBuilder
+	from salome.StdMeshers import StdMeshersBuilder
+	from salome.NETGENPlugin import NETGENPluginBuilder
+	from salome.BLSURFPlugin import BLSURFPluginBuilder
+	from salome.GHS3DPlugin import GHS3DPluginBuilder
+	from salome.HexoticPLUGIN import HexoticPLUGINBuilder
 
 
