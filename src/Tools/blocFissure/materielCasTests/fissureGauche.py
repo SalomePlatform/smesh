@@ -21,11 +21,11 @@
 import logging
 
 import sys
-from salome.kernel import salome
+import salome
 
 salome.salome_init()
 
-from salome.kernel import salome_notebook
+import salome_notebook
 notebook = salome_notebook.notebook
 
 import os
@@ -35,10 +35,10 @@ from blocFissure import gmu
 ### GEOM component
 ###
 
-from salome.kernel import GEOM
+import GEOM
 from salome.geom import geomBuilder
 import math
-from salome.kernel import SALOMEDS
+import SALOMEDS
 
 
 geompy = geomBuilder.New()
@@ -117,12 +117,11 @@ geompy.addToStudyInFather( objetSain, Compound_6, 'Compound_6' )
 ### SMESH component
 ###
 
-from salome.kernel import SMESH
-from salome.kernel import  SALOMEDS
+import  SMESH, SALOMEDS
 from salome.smesh import smeshBuilder
 
 smesh = smeshBuilder.New()
-from salome.kernel.StdMeshers import StdMeshersBuilder
+from salome.StdMeshers import StdMeshersBuilder
 objetSain_1 = smesh.Mesh(objetSain)
 smesh.SetName(objetSain_1, 'objetSain')
 Regular_1D = objetSain_1.Segment()

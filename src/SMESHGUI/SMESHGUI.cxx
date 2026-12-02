@@ -303,10 +303,6 @@ namespace
               theCommandID == SMESHOp::OpPopupImportGEOF ) {
       filter.append( QObject::tr( "GEOF_FILES_FILTER" ) + " (*.geof)" );
       }
-    else if ( theCommandID == SMESHOp::OpImportRAD ||
-              theCommandID == SMESHOp::OpPopupImportRAD ) {
-      filter.append( QObject::tr( "RAD_FILES_FILTER" ) + " (*.rad)" );
-      }
     QString anInitialPath = "";
     if ( SUIT_FileDlg::getLastVisitedPath().isEmpty() )
       anInitialPath = QDir::currentPath();
@@ -489,21 +485,9 @@ namespace
               }
               break;
             }
-          case SMESHOp::OpImportRAD:
-          case SMESHOp::OpPopupImportRAD:
-            {
-              // INP format
-              SMESH::DriverMED_ReadStatus res;
-              aMeshes = theComponentMesh->CreateMeshesFromRAD( filename.toUtf8().constData(), res );
-              if ( res != SMESH::DRS_OK ) {
-                errors.append( QString( "%1 :\n\t%2" ).arg( filename ).
-                               arg( QObject::tr( QString( "SMESH_DRS_%1" ).arg( res ).toLatin1().data() ) ) );
-              }
-              break;
-            }
           }
         }
-        catch ( const SALOME_CMOD::SALOME_Exception& S_ex ) {
+        catch ( const SALOME::SALOME_Exception& S_ex ) {
           const QString exText(S_ex.details.text);
           if (exText.startsWith("External Converter"))
             errors.append('\n' + exText);
@@ -1149,12 +1133,12 @@ namespace
           SMESHGUI_Meshio::ExportMesh(aMeshList, aFilename, aSelectedFilter);
         }
       }
-      catch (const SALOME_CMOD::SALOME_Exception& S_ex)
+      catch (const SALOME::SALOME_Exception& S_ex)
       {
         wc.suspend();
         const QString exText(S_ex.details.text);
 
-        if ( S_ex.details.type == SALOME_CMOD::COMM && // communicate about too large mesh
+        if ( S_ex.details.type == SALOME::COMM && // communicate about too large mesh
              strncmp( "format=", S_ex.details.sourceFile.in(), 7 ) == 0 )
 
           SUIT_MessageBox::critical(SMESHGUI::desktop(),
@@ -2865,7 +2849,6 @@ bool SMESHGUI::OnGUIEvent( int theCommandID )
   case SMESHOp::OpImportCDB:
   case SMESHOp::OpImportASC:
   case SMESHOp::OpImportGEOF:
-  case SMESHOp::OpImportRAD:
   case SMESHOp::OpPopupImportDAT:
   case SMESHOp::OpPopupImportUNV:
   case SMESHOp::OpPopupImportMED:
@@ -2877,7 +2860,6 @@ bool SMESHGUI::OnGUIEvent( int theCommandID )
   case SMESHOp::OpPopupImportCDB:
   case SMESHOp::OpPopupImportASC:
   case SMESHOp::OpPopupImportGEOF:
-  case SMESHOp::OpPopupImportRAD:
     {
       if(isStudyLocked()) break;
       ::ImportMeshesFromFile(GetSMESHGen(),theCommandID);
@@ -3352,7 +3334,7 @@ bool SMESHGUI::OnGUIEvent( int theCommandID )
       try {
         homardGen = GetSMESHGen()->CreateHOMARD_ADAPT();
       }
-      catch ( const SALOME_CMOD::SALOME_Exception& S_ex ) {
+      catch ( const SALOME::SALOME_Exception& S_ex ) {
         SUIT_MessageBox::critical(SMESHGUI::desktop(),
                                   QObject::tr("SMESH_ERROR"),
                                   QObject::tr(S_ex.details.text.in()));
@@ -3471,7 +3453,7 @@ bool SMESHGUI::OnGUIEvent( int theCommandID )
                 updateObjBrowser();
                 anApp->browseObjects( anEntryList );
               }
-              catch(const SALOME_CMOD::SALOME_Exception & S_ex){
+              catch(const SALOME::SALOME_Exception & S_ex){
                 SalomeApp_Tools::QtCatchCorbaException(S_ex);
               }
             }
@@ -3923,7 +3905,7 @@ bool SMESHGUI::OnGUIEvent( int theCommandID )
           SMESH::RemoveVisualObjectWithActors(so->GetID().c_str(), true);
         }
       }
-      catch (const SALOME_CMOD::SALOME_Exception& S_ex){
+      catch (const SALOME::SALOME_Exception& S_ex){
         wc.suspend();
         SalomeApp_Tools::QtCatchCorbaException(S_ex);
         wc.resume();
@@ -3964,7 +3946,7 @@ bool SMESHGUI::OnGUIEvent( int theCommandID )
                 SMESHGUI::Modified();
               }
             }
-            catch (const SALOME_CMOD::SALOME_Exception& S_ex) {
+            catch (const SALOME::SALOME_Exception& S_ex) {
               SalomeApp_Tools::QtCatchCorbaException(S_ex);
             }
             catch (...) {
@@ -4457,7 +4439,6 @@ void SMESHGUI::initialize( CAM_Application* app )
   createSMESHAction( SMESHOp::OpImportCDB, "IMPORT_CDB" );
   createSMESHAction( SMESHOp::OpImportASC, "IMPORT_ASC" );
   createSMESHAction( SMESHOp::OpImportGEOF, "IMPORT_GEOF" );
-  createSMESHAction( SMESHOp::OpImportRAD, "IMPORT_RAD" );
 #ifdef WITH_CGNS
   createSMESHAction( SMESHOp::OpImportCGNS, "IMPORT_CGNS" );
 #endif
@@ -4471,7 +4452,6 @@ void SMESHGUI::initialize( CAM_Application* app )
   createSMESHAction( SMESHOp::OpPopupImportCDB, "IMPORT_CDB");
   createSMESHAction( SMESHOp::OpPopupImportASC, "IMPORT_ASC");
   createSMESHAction( SMESHOp::OpPopupImportGEOF, "IMPORT_GEOF");
-  createSMESHAction( SMESHOp::OpPopupImportRAD, "IMPORT_RAD");
 #ifdef WITH_CGNS
   createSMESHAction( SMESHOp::OpPopupImportCGNS, "IMPORT_CGNS" );
 #endif
@@ -4746,7 +4726,6 @@ void SMESHGUI::initialize( CAM_Application* app )
   createMenu( SMESHOp::OpImportCDB,  importId, -1 );
   createMenu( SMESHOp::OpImportASC,  importId, -1 );
   createMenu( SMESHOp::OpImportGEOF,  importId, -1 );
-  createMenu( SMESHOp::OpImportRAD,  importId, -1 );
 #ifdef WITH_CGNS
   createMenu( SMESHOp::OpImportCGNS, importId, -1 );
 #endif
@@ -5196,7 +5175,6 @@ void SMESHGUI::initialize( CAM_Application* app )
   createPopupItem( SMESHOp::OpPopupImportCDB,  OB, smesh, "", anId );
   createPopupItem( SMESHOp::OpPopupImportASC,  OB, smesh, "", anId );
   createPopupItem( SMESHOp::OpPopupImportGEOF,  OB, smesh, "", anId );
-  createPopupItem( SMESHOp::OpPopupImportRAD,  OB, smesh, "", anId );
 #ifdef WITH_CGNS
   createPopupItem( SMESHOp::OpPopupImportCGNS, OB, smesh, "", anId );
 #endif

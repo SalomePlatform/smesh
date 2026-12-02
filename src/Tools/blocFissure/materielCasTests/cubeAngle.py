@@ -26,11 +26,11 @@ import os
 
 import logging
 
-from salome.kernel import salome
+import salome
 from salome.smesh import smeshBuilder
-from salome.kernel import GEOM
-from salome.kernel import SMESH
-from salome.kernel import SALOMEDS
+import GEOM
+import SMESH
+import SALOMEDS
 
 from blocFissure import gmu
 from blocFissure.gmu.geomsmesh import geompy

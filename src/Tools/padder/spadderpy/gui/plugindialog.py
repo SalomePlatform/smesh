@@ -37,15 +37,15 @@ from salome.smesh.spadder.gui.inputdata import InputData
 #from demoinputdialog import InputDialog
 
 import os
-from salome.kernel import salome
-from salome.kernel.salome.kernel import studyedit
-from salome.kernel.salome.kernel.uiexception import AdminException
+import salome
+from salome.kernel import studyedit
+from salome.kernel.uiexception import AdminException
 
 from omniORB import CORBA
-from salome.kernel import SMESH
+import SMESH
 from salome.smesh import smeshBuilder
 smesh = smeshBuilder.New()
-from salome.kernel import MESHJOB
+import MESHJOB
 
 gui_states = ["CAN_SELECT", "CAN_COMPUTE", "CAN_REFRESH", "CAN_PUBLISH"]
 

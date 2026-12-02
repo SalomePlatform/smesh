@@ -2,7 +2,7 @@
 
 import math
 import sys
-from salome.kernel import salome
+import salome
 
 # Parameters
 
@@ -53,8 +53,7 @@ Cylinder_1_1, Inlet, Outlet, Wall, = SHAPERSTUDY.shape(model.featureStringId(Cyl
 ### SMESH component
 ###
 
-from salome.kernel import SMESH
-from salome.kernel import  SALOMEDS
+import  SMESH, SALOMEDS
 from salome.smesh import smeshBuilder
 
 smesh = smeshBuilder.New()

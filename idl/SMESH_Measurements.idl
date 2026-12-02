@@ -43,7 +43,7 @@ module SMESH
     double value;
   };
 
-  interface Measurements: SALOME_CMOD::GenericObj
+  interface Measurements: SALOME::GenericObj
   {
     /*!
      * minimal distance between two entities

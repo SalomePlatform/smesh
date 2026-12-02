@@ -1,18 +1,18 @@
 # contains function to compute a mesh in parallel
-from salome.kernel import salome
+import salome
 
 salome.salome_init()
-from salome.kernel import salome_notebook
+import salome_notebook
 notebook = salome_notebook.NoteBook()
 
 ###
 ### GEOM component
 ###
 
-from salome.kernel import GEOM
+import GEOM
 from salome.geom import geomBuilder
 from salome.smesh import smeshBuilder
-from salome.kernel import SALOMEDS
+import SALOMEDS
 
 import numpy as np
 

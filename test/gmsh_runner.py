@@ -1,6 +1,6 @@
 #!/usr/bin/env python
 import sys
-from salome.kernel import salome
+import salome
 
 salome.salome_init()
 
@@ -9,9 +9,7 @@ from os import path
 import tempfile
 import subprocess
 
-from salome.kernel import GEOM
-from salome.kernel import SMESH
-from salome.kernel import SALOMEDS
+import GEOM, SMESH, SALOMEDS
 
 from salome.geom import geomBuilder
 from salome.smesh import smeshBuilder

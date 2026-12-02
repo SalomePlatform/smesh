@@ -22,7 +22,7 @@
 
 import logging
 
-from salome.kernel import SMESH
+import SMESH
 from salome.smesh import smeshBuilder
 
 from .geomsmesh import geompy

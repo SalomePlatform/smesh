@@ -1,6 +1,6 @@
 # Usage of Extrusion 3D meshing algorithm
 
-from salome.kernel import salome
+import salome
 salome.salome_init_without_session()
 
 from salome.geom import geomBuilder

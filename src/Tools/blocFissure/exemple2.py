@@ -19,20 +19,20 @@
 #
 
 import sys
-from salome.kernel import salome
+import salome
 
 salome.salome_init()
 
-from salome.kernel import salome_notebook
+import salome_notebook
 
 ###
 ### GEOM component
 ###
 
-from salome.kernel import GEOM
+import GEOM
 from salome.geom import geomBuilder
 import math
-from salome.kernel import SALOMEDS
+import SALOMEDS
 
 geompy = geomBuilder.New()
 
@@ -61,12 +61,11 @@ geompy.addToStudy( Cut_1, 'Cut_1' )
 ### SMESH component
 ###
 
-from salome.kernel import SMESH
-from salome.kernel import  SALOMEDS
+import  SMESH, SALOMEDS
 from salome.smesh import smeshBuilder
 
 smesh = smeshBuilder.New()
-from salome.kernel.StdMeshers import StdMeshersBuilder
+from salome.StdMeshers import StdMeshersBuilder
 boite = smesh.Mesh(Box_1)
 Regular_1D = boite.Segment()
 Nb_Segments_1 = Regular_1D.NumberOfSegments(15)

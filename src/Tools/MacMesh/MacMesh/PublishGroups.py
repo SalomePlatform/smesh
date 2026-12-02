@@ -18,7 +18,7 @@
 #
 
 #
-from salome.kernel import SMESH
+import SMESH
 import math
 import Config
 

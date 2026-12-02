@@ -43,8 +43,8 @@ printConfig(defaultConfig)
 
 from salome.smesh import spadder
 
-from salome.kernel import salome
-from salome.kernel import MESHJOB
+import salome
+import MESHJOB
 
 #
 # Setup the configuration in the component. We first have to load the

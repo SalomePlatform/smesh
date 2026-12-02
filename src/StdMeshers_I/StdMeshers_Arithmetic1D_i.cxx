@@ -84,7 +84,7 @@ void StdMeshers_Arithmetic1D_i::SetLength(CORBA::Double theLength,
   }
   catch ( SALOME_Exception& S_ex ) {
     THROW_SALOME_CORBA_EXCEPTION( S_ex.what(),
-                                  SALOME_CMOD::BAD_PARAM );
+                                  SALOME::BAD_PARAM );
   }
 
   // Update Python script

@@ -1,20 +1,19 @@
 #!/usr/bin/env python3
 
-from salome.kernel import salome
+import salome
 import medcoupling as mc
 
-from salome.kernel import GEOM
+import GEOM
 from salome.geom import geomBuilder
 
 geompy = geomBuilder.New()
 
-from salome.kernel import SMESH
-from salome.kernel import SALOMEDS
+import  SMESH, SALOMEDS
 from salome.smesh import smeshBuilder
 
 smesh = smeshBuilder.New()
 
-from salome.kernel.salome.kernel.logger import Logger
+from salome.kernel.logger import Logger
 logger = Logger("salome.smesh.smesh_tools")
 logger.setLevel("WARNING")
 

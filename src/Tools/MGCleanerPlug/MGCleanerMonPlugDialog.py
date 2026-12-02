@@ -158,9 +158,9 @@ class MGCleanerMonPlugDialog(Ui_MGCleanerPlugDialog,QWidget):
     maFenetre=MGCleanerMonViewText(self, self.commande)
 
   def enregistreResultat(self):
-    from salome.kernel import salome
-    from salome.kernel import SMESH
-    from salome.kernel.salome.kernel import studyedit
+    import salome
+    import SMESH
+    from salome.kernel import studyedit
     from salome.smesh import smeshBuilder
     smesh = smeshBuilder.New()
     
@@ -240,7 +240,7 @@ class MGCleanerMonPlugDialog(Ui_MGCleanerPlugDialog,QWidget):
     save hypothesis in Object Browser outside GEOM ou MESH
     WARNING: at root of Object Browser is not politically correct
     """
-    from salome.kernel import salome
+    import salome
     
     if verbose: print("save hypothesis in Object Browser")
     
@@ -277,9 +277,9 @@ class MGCleanerMonPlugDialog(Ui_MGCleanerPlugDialog,QWidget):
     save hypothesis in Object Browser
     bug: affichage ne marche pas si inclusion dans dans GEOM ou MESH depuis salome 730
     """
-    from salome.kernel import salome
-    from salome.kernel import SMESH
-    from salome.kernel.salome.kernel import studyedit
+    import salome
+    import SMESH
+    from salome.kernel import studyedit
     from salome.smesh import smeshBuilder
     #[PAL issue tracker:issue1871] Les nouveaux objets ne s'affichent pas dans SMESH
     QMessageBox.warning(self, "Save", "waiting for fix: Object Browser will not display hypothesis")
@@ -305,7 +305,7 @@ class MGCleanerMonPlugDialog(Ui_MGCleanerPlugDialog,QWidget):
 
     """ 
     # example storing in notebook
-    from salome.kernel import salome_notebook
+    import salome_notebook
     notebook = salome_notebook.notebook
     notebook.set("MGCleaner_%i" % self.num, data)
     """
@@ -416,8 +416,8 @@ class MGCleanerMonPlugDialog(Ui_MGCleanerPlugDialog,QWidget):
   def PBLoadHypPressed(self):
     """load hypothesis saved in Object Browser"""
     #QMessageBox.warning(self, "load Object Browser MGCleaner hypothesis", "TODO")
-    from salome.kernel import salome
-    from salome.kernel.salome.kernel import studyedit
+    import salome
+    from salome.kernel import studyedit
     from salome.smesh.smeshstudytools import SMeshStudyTools
     from salome.gui import helper as guihelper
     from omniORB import CORBA
@@ -491,8 +491,8 @@ class MGCleanerMonPlugDialog(Ui_MGCleanerPlugDialog,QWidget):
 
   def PBMeshSmeshPressed(self):
     from omniORB import CORBA
-    from salome.kernel import salome
-    from salome.kernel.salome.kernel import studyedit
+    import salome
+    from salome.kernel import studyedit
     from salome.smesh.smeshstudytools import SMeshStudyTools
     from salome.gui import helper as guihelper
     from salome.smesh import smeshBuilder
@@ -626,9 +626,9 @@ def TEST_standalone():
   or (do not works)
   python ./INSTALL/SMESH/share/salome/plugins/smesh/MGCleanerMonPlugDialog.py
   """
-  from salome.kernel import salome
-  from salome.kernel import SMESH
-  from salome.kernel.salome.kernel import studyedit
+  import salome
+  import SMESH
+  from salome.kernel import studyedit
   salome.salome_init()
   maStudy=salome.myStudy
   #etc...a mano...

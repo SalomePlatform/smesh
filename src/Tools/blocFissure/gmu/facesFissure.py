@@ -21,7 +21,7 @@
 
 import logging
 
-from salome.kernel import GEOM
+import GEOM
 
 from . import initLog
 

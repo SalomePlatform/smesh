@@ -23,25 +23,25 @@
 ###
 
 import sys, numpy
-from salome.kernel import salome
+import salome
 
 salome.salome_init()
 
-from salome.kernel import salome_notebook
+import salome_notebook
 notebook = salome_notebook.NoteBook()
 
 ###
 ### GEOM component
 ###
 
-from salome.kernel import GEOM
+import GEOM
 from salome.geom import geomBuilder
 import math
-from salome.kernel import SALOMEDS
+import SALOMEDS
 from . import utilityFunctions as uF
 from .output import message
 
-#from salome.kernel import GEOM_Gen.ild
+#import GEOM_Gen.ild
 #rectangle.generate(data_longueur,data_largeur,data_centre,data_normale,data_direction,data_angle,data_rayon,rayon_entaille,extension,outFile)
 
 def generate(data_longueur,data_largeur,data_centre,
@@ -226,8 +226,7 @@ def generate(data_longueur,data_largeur,data_centre,
   # SMESH component
   #
 
-  from salome.kernel import SMESH
-  from salome.kernel import  SALOMEDS
+  import  SMESH, SALOMEDS
   from salome.smesh import smeshBuilder
   smesh = smeshBuilder.New()
 

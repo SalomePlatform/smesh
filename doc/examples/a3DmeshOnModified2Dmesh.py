@@ -1,4 +1,4 @@
-from salome.kernel import salome
+import salome
 salome.salome_init_without_session()
 
 from salome.geom import geomBuilder
@@ -29,7 +29,7 @@ Sph_Face = geompy.GetInPlace(Cut_1, Sph_Face, isNewImplementation=True, theName=
 
 # 1) Define a mesh with 1D and 2D meshers
 
-from salome.kernel import SMESH
+import  SMESH
 from salome.smesh import smeshBuilder
 smesh = smeshBuilder.New()
 

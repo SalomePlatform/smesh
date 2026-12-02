@@ -20,10 +20,10 @@
 #  Author : Francis KLOSS, OCC
 #  Module : SMESH
 
-from salome.kernel import salome
+import salome
 from salome.geom import geomBuilder
 
-from salome.kernel import SMESH # This is necessary for back compatibility
+import SMESH # This is necessary for back compatibility
 import omniORB                                       # back compatibility
 SMESH.MED_V2_1    = 11 #omniORB.EnumItem("MED_V2_1", 11) # back compatibility: use number > MED minor version
 SMESH.MED_V2_2    = 12 #omniORB.EnumItem("MED_V2_2", 12) # back compatibility: latest minor will be used
@@ -38,13 +38,12 @@ SMESH.MED_MINOR_7 = 27 # back compatibility
 SMESH.MED_MINOR_8 = 28 # back compatibility
 SMESH.MED_MINOR_9 = 29 # back compatibility
 
-from salome.kernel.SMESH import DRS_OK,Entity_Edge,ORDER_QUADRATIC,ALL,AxisStruct,DirStruct,EDGE,FACE,FT_Area,FT_AspectRatio,FT_AspectRatio3D,FT_BadOrientedVolume,FT_BallDiameter,FT_BareBorderFace,FT_BareBorderVolume,FT_BelongToCylinder,FT_BelongToGenSurface,FT_BelongToGeom,FT_BelongToMeshGroup,FT_BelongToPlane,FT_ConnectedElements,FT_CoplanarFaces,FT_Deflection2D,FT_ElemGeomType,FT_EntityType,FT_EqualEdges,FT_EqualFaces,FT_EqualNodes,FT_EqualTo,FT_EqualVolumes,FT_FreeBorders,FT_FreeEdges,FT_FreeFaces,FT_FreeNodes,FT_GroupColor,FT_Length,FT_Length2D,FT_Length3D,FT_LessThan,FT_LinearOrQuadratic,FT_LogicalAND,FT_LogicalNOT,FT_LogicalOR,FT_LyingOnGeom,FT_MaxElementLength2D,FT_MaxElementLength3D,FT_MinimumAngle,FT_MoreThan,FT_MultiConnection,FT_MultiConnection2D,FT_NodeConnectivityNumber,FT_OverConstrainedFace,FT_OverConstrainedVolume,FT_RangeOfIds,FT_ScaledJacobian,FT_Skew,FT_Taper,FT_Undefined,FT_Volume3D,FT_Warping,FT_Warping3D,Filter,HYP_ALREADY_EXIST,HYP_BAD_DIM,HYP_BAD_GEOMETRY,HYP_BAD_PARAMETER,HYP_BAD_SUBSHAPE,HYP_CONCURRENT,HYP_HIDDEN_ALGO,HYP_HIDING_ALGO,HYP_INCOMPATIBLE,HYP_INCOMPAT_HYPS,HYP_MISSING,HYP_NEED_SHAPE,HYP_NOTCONFORM,HYP_UNKNOWN_FATAL,NODE,PointStruct,SMESH_Algo,SMESH_MeshEditor,VOLUME
-
+from SMESH import *
 from salome.smesh.smesh_algorithm import Mesh_Algorithm
-from salome.kernel.StdMeshers import BlockCS
+from StdMeshers import BlockCS
 
-from salome.kernel import SALOME_CMOD
-from salome.kernel import SALOMEDS
+import SALOME
+import SALOMEDS
 import os
 import inspect
 
@@ -151,7 +150,7 @@ def DegreesToRadians(AngleInDegrees):
     from math import pi
     return AngleInDegrees * pi / 180.0
 
-from salome.kernel import salome_notebook
+import salome_notebook
 notebook = salome_notebook.notebook
 # Salome notebook variable separator
 var_separator = ":"
@@ -595,7 +594,7 @@ class smeshBuilder( SMESH._objref_SMESH_Gen, object ):
         Returns:
             :class:`SMESH.AxisStruct`
         """
-        from salome.kernel import GEOM
+        import GEOM
         geompyD = theObj.GetGen()
         edges = geompyD.SubShapeAll( theObj, geomBuilder.geomBuilder.ShapeType["EDGE"] )
         axis = None
@@ -1360,9 +1359,6 @@ class smeshBuilder( SMESH._objref_SMESH_Gen, object ):
         * If *src2* is None, and *id2* = 0, distance from *src1* / *id1* to the origin is computed.
         * If *src2* is None, and *id2* != 0, it is assumed that both *id1* and *id2* belong to *src1*.
 
-        * Warning: currently implemented only the case when the first operand is node(s)
-        *          (either *src1* contains only nodes or id1!=0 and isElem1==False).
-
         Parameters:
                 src1 (SMESH.SMESH_IDSource): first source object
                 src2 (SMESH.SMESH_IDSource): second source object
@@ -1372,7 +1368,7 @@ class smeshBuilder( SMESH._objref_SMESH_Gen, object ):
                 isElem2 (boolean): *True* if *id2* is element id, *False* if it is node id
 
         Returns:
-                minimum distance value, negative value in case of failure
+                minimum distance value
 
         See also:
                 :meth:`GetMinDistance`
@@ -1380,7 +1376,7 @@ class smeshBuilder( SMESH._objref_SMESH_Gen, object ):
 
         result = self.GetMinDistance(src1, src2, id1, id2, isElem1, isElem2)
         if result is None:
-            result = -1.0
+            result = 0.0
         else:
             result = result.value
         return result
@@ -1391,9 +1387,6 @@ class smeshBuilder( SMESH._objref_SMESH_Gen, object ):
 
         * If *src2* is None, and *id2*  = 0, distance from *src1* / *id1* to the origin is computed.
         * If *src2* is None, and *id2* != 0, it is assumed that both *id1* and *id2* belong to *src1*.
-
-        * Warning: currently implemented only the case when the first operand is node(s)
-        *          (either *src1* contains only nodes or id1!=0 and isElem1==False).
 
         Parameters:
                 src1 (SMESH.SMESH_IDSource): first source object
@@ -1440,8 +1433,6 @@ class smeshBuilder( SMESH._objref_SMESH_Gen, object ):
         aMeasurements = self.CreateMeasurements()
         unRegister.set( aMeasurements )
         result = aMeasurements.MinDistance(src1, src2)
-        if (result.value < 0.0):
-            result = None
         return result
 
     def BoundingBox(self, objects):
@@ -1607,7 +1598,7 @@ def New( instance=None, instanceGeom=None):
 
     Typical use is::
 
-        from salome.kernel import salome
+        import salome
         salome.salome_init()
         from salome.smesh import smeshBuilder
         smesh = smeshBuilder.New()
@@ -1963,7 +1954,7 @@ class Mesh(metaclass = MeshMeta):
             if discardModifs and self.mesh.HasModificationsToDiscard(): # issue 0020693
                 self.mesh.Clear()
             ok = self.smeshpyD.Compute(self.mesh, geom)
-        except SALOME_CMOD.SALOME_Exception as ex:
+        except SALOME.SALOME_Exception as ex:
             print("Mesh computation failed, exception caught:")
             print("    ", ex.details.text)
         except:
@@ -4151,8 +4142,6 @@ class Mesh(metaclass = MeshMeta):
         """
         Get minimum distance between two nodes, elements or distance to the origin
 
-        * Warning: currently implemented only for isElem1==False.
-
         Parameters:
                 id1: first node/element id
                 id2: second node/element id (if 0, distance from *id1* to the origin is computed)
@@ -4160,7 +4149,7 @@ class Mesh(metaclass = MeshMeta):
                 isElem2: *True* if *id2* is element id, *False* if it is node id
 
         Returns:
-            minimum distance value, negative value in case of failure
+            minimum distance value
         See Also:
             :meth:`GetMinDistance`
         """
@@ -4172,8 +4161,6 @@ class Mesh(metaclass = MeshMeta):
         """
         Get :class:`SMESH.Measure` structure specifying minimum distance data between two objects
 
-        * Warning: currently implemented only for isElem1==False.
-
         Parameters:
                 id1: first node/element id
                 id2: second node/element id (if 0, distance from *id1* to the origin is computed)
@@ -4181,7 +4168,7 @@ class Mesh(metaclass = MeshMeta):
                 isElem2: *True* if *id2* is element id, *False* if it is node id
 
         Returns:
-            :class:`SMESH.Measure` structure, SMESH.Measure.value is negative in case of failure
+            :class:`SMESH.Measure` structure
         See Also:
             :meth:`MinDistance`
         """
@@ -4527,7 +4514,7 @@ class Mesh(metaclass = MeshMeta):
             VertexID = Vertex
         try:
             self.editor.SetNodeOnVertex(NodeID, VertexID)
-        except SALOME_CMOD.SALOME_Exception as inst:
+        except SALOME.SALOME_Exception as inst:
             raise ValueError(inst.details.text)
         return True
 
@@ -4551,7 +4538,7 @@ class Mesh(metaclass = MeshMeta):
             EdgeID = Edge
         try:
             self.editor.SetNodeOnEdge(NodeID, EdgeID, paramOnEdge)
-        except SALOME_CMOD.SALOME_Exception as inst:
+        except SALOME.SALOME_Exception as inst:
             raise ValueError(inst.details.text)
         return True
 
@@ -4575,7 +4562,7 @@ class Mesh(metaclass = MeshMeta):
             FaceID = Face
         try:
             self.editor.SetNodeOnFace(NodeID, FaceID, u, v)
-        except SALOME_CMOD.SALOME_Exception as inst:
+        except SALOME.SALOME_Exception as inst:
             raise ValueError(inst.details.text)
         return True
 
@@ -4597,7 +4584,7 @@ class Mesh(metaclass = MeshMeta):
             SolidID = Solid
         try:
             self.editor.SetNodeInVolume(NodeID, SolidID)
-        except SALOME_CMOD.SALOME_Exception as inst:
+        except SALOME.SALOME_Exception as inst:
             raise ValueError(inst.details.text)
         return True
 
@@ -4619,7 +4606,7 @@ class Mesh(metaclass = MeshMeta):
             ShapeID = Shape
         try:
             self.editor.SetMeshElementOnShape(ElementID, ShapeID)
-        except SALOME_CMOD.SALOME_Exception as inst:
+        except SALOME.SALOME_Exception as inst:
             raise ValueError(inst.details.text)
         return True
 
@@ -8490,12 +8477,12 @@ for pluginName in os.environ[ "SMESH_MeshersList" ].split( os.pathsep ):
     # print("pluginName: ", pluginName)
     pluginBuilderName = pluginName + "Builder"
     try:
-        exec( "from salome.kernel.%s.%s import *" % (pluginName, pluginBuilderName))
+        exec( "from salome.%s.%s import *" % (pluginName, pluginBuilderName))
     except Exception as e:
-        from salome.kernel.salome_utils import verbose
+        from salome_utils import verbose
         if verbose(): print("Exception while loading %s: %s" % ( pluginBuilderName, e ))
         continue
-    exec( "from salome.kernel.%s import %s" % (pluginName, pluginBuilderName))
+    exec( "from salome.%s import %s" % (pluginName, pluginBuilderName))
     plugin = eval( pluginBuilderName )
     # print("  plugin:" , str(plugin))
 

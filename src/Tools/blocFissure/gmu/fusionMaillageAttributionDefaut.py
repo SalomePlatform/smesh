@@ -25,8 +25,8 @@ Created on Tue Jun 24 09:14:13 2014
 
 import logging
 
-from salome.kernel import GEOM
-from salome.kernel import SMESH
+import GEOM
+import SMESH
 
 from .geomsmesh import geompy
 from .geomsmesh import smesh

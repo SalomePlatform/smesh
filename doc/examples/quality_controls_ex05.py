@@ -1,9 +1,9 @@
 # Free Nodes
 
-from salome.kernel import salome
+import salome
 salome.salome_init_without_session()
 
-from salome.kernel import SMESH
+import SMESH
 from salome.geom import geomBuilder
 from salome.smesh import smeshBuilder
 

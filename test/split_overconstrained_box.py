@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 
 import sys
-from salome.kernel import salome
+import salome
 
 salome.salome_init()
 
@@ -9,10 +9,10 @@ salome.salome_init()
 ### GEOM component
 ###
 
-from salome.kernel import GEOM
+import GEOM
 from salome.geom import geomBuilder
 import math
-from salome.kernel import SALOMEDS
+import SALOMEDS
 
 
 geompy = geomBuilder.New()
@@ -36,7 +36,7 @@ geompy.addToStudy( Cut_1, 'Cut_1' )
 ### SMESH component
 ###
 
-from salome.kernel import SMESH, SALOMEDS
+import  SMESH, SALOMEDS
 from salome.smesh import smeshBuilder
 
 smesh = smeshBuilder.New()

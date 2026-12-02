@@ -25,10 +25,10 @@
 #  Author : Sergey LITONIN
 #  Module : SMESH
 #
-from salome.kernel import salome
+import salome
 import SMESH_mechanic
 
-from salome.kernel import SMESH, SALOMEDS
+import SMESH, SALOMEDS
 from salome.smesh import smeshBuilder
 smesh =  smeshBuilder.New()
 mesh = SMESH_mechanic.mesh

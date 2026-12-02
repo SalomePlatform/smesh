@@ -16,13 +16,13 @@ __revision__ = "V1.0"
 # Computation of the meshes: T/F
 ComputeMeshes = True
 
-from salome.kernel import salome
+import salome
 import platform
 
-salome.salome_init()
+salome.salome_init_without_session()
 theStudy = salome.myStudy
 #
-from salome.kernel import iparameters
+import iparameters
 IPAR = iparameters.IParameters(salome.myStudy.GetCommonParameters("Interface Applicative", 1))
 
 # fill list AP_MODULES_LIST
@@ -37,7 +37,7 @@ while not ERROR :
 ###
 ### A. GEOM component
 ###
-  from salome.kernel import GEOM
+  import GEOM
   from salome.geom import geomBuilder
   geompy = geomBuilder.New()
   O = geompy.MakeVertex(0, 0, 0, "0")
@@ -50,7 +50,7 @@ while not ERROR :
 ### B. SMESH component
 ###
 
-  from salome.kernel import SMESH
+  import  SMESH
   from salome.smesh import smeshBuilder
 
   smesh = smeshBuilder.New()

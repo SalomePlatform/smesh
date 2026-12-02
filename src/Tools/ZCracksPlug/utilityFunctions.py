@@ -147,12 +147,11 @@ def calcElemSize(A, R):
   return(x, h)
 
 def meshCrack(geomObject, minSize, maxSize, chordal, dim):
-  from salome.kernel import salome
+  import salome
 
   salome.salome_init()
 
-  from salome.kernel import SMESH
-  from salome.kernel import  SALOMEDS
+  import  SMESH, SALOMEDS
   from salome.smesh import smeshBuilder
   smesh = smeshBuilder.New()
   Maillage = smesh.Mesh(geomObject)
@@ -190,7 +189,7 @@ def extendElsets(meshFile, outFile=None):
     message('E','Mesh med file is not valid')
     return('error')
 
-  from salome.kernel import SMESH, salome
+  import SMESH, salome
   #salome.salome_init()
   from salome.smesh import smeshBuilder
   smesh = smeshBuilder.New()
@@ -327,7 +326,7 @@ def extendElsets(meshFile, outFile=None):
 
 
 def cleanGroups(mesh):
-  from salome.kernel import SMESH
+  import SMESH
   for group in mesh.GetGroups():
     if '_bset' in group.GetName():
       group.SetName(group.GetName().replace('_bset',''))
@@ -381,14 +380,14 @@ def removeFromSessionPath(envVar, patern):
 
 
 #def isPlane(geomObject, eps=1.e-9):
-  #from salome.kernel import salome
+  #import salome
   #salome.salome_init()
   #theStudy = salome.myStudy
 
-  #from salome.kernel import salome_notebook
+  #import salome_notebook
   #notebook = salome_notebook.NoteBook(theStudy)
 
-  #from salome.kernel import GEOM
+  #import GEOM
   #from salome.geom import geomBuilder
   #geompy = geomBuilder.New(theStudy)
 

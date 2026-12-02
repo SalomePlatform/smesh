@@ -21,7 +21,7 @@
 
 import logging
 
-from salome.kernel import SMESH
+import SMESH
 
 from .geomsmesh import geompy
 from .geomsmesh import geomPublish

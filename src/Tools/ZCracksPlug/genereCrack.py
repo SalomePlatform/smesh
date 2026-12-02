@@ -229,12 +229,11 @@ def generateCustom(crack, outFile):
     message('E','crack med file missing',goOn=True)
     res=False
 
-  from salome.kernel import salome
+  import salome
   salome.salome_init()
-  from salome.kernel import salome_notebook
+  import salome_notebook
   notebook = salome_notebook.NoteBook()
-  from salome.kernel import SMESH
-  from salome.kernel import  SALOMEDS
+  import  SMESH, SALOMEDS
   from salome.smesh import smeshBuilder
 
   smesh = smeshBuilder.New()

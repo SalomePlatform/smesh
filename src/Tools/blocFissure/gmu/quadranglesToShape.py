@@ -23,7 +23,7 @@ import logging
 import math
 import numpy as np
 
-from salome.kernel import GEOM
+import GEOM
 
 from .geomsmesh import geompy
 from .geomsmesh import geomPublish

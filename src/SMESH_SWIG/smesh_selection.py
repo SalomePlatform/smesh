@@ -20,17 +20,17 @@
 #  Author : Roman NIKOLAEV, OPEN CASCADE ( roman.nikolaev@opencascade.com )
 #  Module : SMESH
 
-from salome.kernel import salome
+import salome
 salome.salome_init()
 
 import libSMESH_Swig
 sm_gui = libSMESH_Swig.SMESH_Swig()
 
-from salome.kernel import SMESH, SALOMEDS
+import SMESH, SALOMEDS
 from salome.smesh import smeshBuilder
 smesh =  smeshBuilder.New()
 
-from salome.kernel import GEOM
+import GEOM
 
 # swig -> idl
 _converter = { 

@@ -23,7 +23,7 @@ import os
 
 import logging
 
-from salome.kernel import salome
+import salome
 
 from .geomsmesh import geomPublish
 

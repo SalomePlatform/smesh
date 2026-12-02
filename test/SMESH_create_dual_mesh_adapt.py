@@ -5,10 +5,10 @@
 ###
 
 import sys
-from salome.kernel import salome
+import salome
 
 salome.salome_init()
-from salome.kernel import salome_notebook
+import salome_notebook
 notebook = salome_notebook.NoteBook()
 sys.path.insert(0, r'/home/B61570/work_in_progress/dual_mesh')
 
@@ -16,10 +16,10 @@ sys.path.insert(0, r'/home/B61570/work_in_progress/dual_mesh')
 ### GEOM component
 ###
 
-from salome.kernel import GEOM
+import GEOM
 from salome.geom import geomBuilder
 import math
-from salome.kernel import SALOMEDS
+import SALOMEDS
 
 
 geompy = geomBuilder.New()
@@ -60,8 +60,7 @@ geompy.addToStudyInFather( Fuse_1, bottom, 'bottom' )
 ### SMESH component
 ###
 
-from salome.kernel import SMESH
-from salome.kernel import  SALOMEDS
+import  SMESH, SALOMEDS
 from salome.smesh import smeshBuilder
 
 smesh = smeshBuilder.New()

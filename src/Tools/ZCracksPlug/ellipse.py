@@ -24,21 +24,21 @@
 
 
 import sys, numpy
-from salome.kernel import salome
+import salome
 
 salome.salome_init()
 
-from salome.kernel import salome_notebook
+import salome_notebook
 notebook = salome_notebook.NoteBook()
 
 ###
 ### GEOM component
 ###
 
-from salome.kernel import GEOM
+import GEOM
 from salome.geom import geomBuilder
 import math
-from salome.kernel import SALOMEDS
+import SALOMEDS
 from . import utilityFunctions as uF
 from .output import message
 
@@ -187,8 +187,7 @@ def generate(data_demi_grand_axe, data_centre, data_normale,
 
   #geompy.addToStudy( FACE_FISSURE, 'FACE_FISSURE' )
 
-  from salome.kernel import SMESH
-  from salome.kernel import  SALOMEDS
+  import  SMESH, SALOMEDS
   from salome.smesh import smeshBuilder
   smesh = smeshBuilder.New()
 
