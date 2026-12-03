@@ -25,6 +25,11 @@
 #ifndef __SMDS_StdIterator_HXX__
 #define __SMDS_StdIterator_HXX__
 
+#if defined(__APPLE__)
+#include <cstddef>    // std::ptrdiff_t
+#include <iterator>   // std::input_iterator_tag
+#endif
+
 
 ///////////////////////////////////////////////////////////////////////////////
 /*!
@@ -34,8 +39,22 @@
 ///////////////////////////////////////////////////////////////////////////////
 
 template<typename VALUE, class PtrSMDSIterator, class EqualVALUE = std::equal_to<VALUE> >
+#if defined(__APPLE__)
+class SMDS_StdIterator // std::iterator is deprecated since C++17 (libc++ warnings)
+#else
 class SMDS_StdIterator : public std::iterator< std::input_iterator_tag, VALUE >
+#endif
 {
+#if defined(__APPLE__)
+public:
+  // the types std::iterator< std::input_iterator_tag, VALUE > would define
+  typedef std::input_iterator_tag iterator_category;
+  typedef VALUE                   value_type;
+  typedef std::ptrdiff_t          difference_type;
+  typedef VALUE*                  pointer;
+  typedef VALUE&                  reference;
+private:
+#endif
   VALUE           _value;
   PtrSMDSIterator _piterator;
   EqualVALUE      _EqualVALUE;

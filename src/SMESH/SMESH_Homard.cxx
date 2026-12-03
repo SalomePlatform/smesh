@@ -24,6 +24,10 @@
 #include <Utils_SALOME_Exception.hxx>
 #include <utilities.h>
 
+#if defined(__APPLE__)
+#include "SMESH_AppleUtils.hxx"
+#endif
+
 #include <iostream>
 #include <sstream>
 #include <cstdlib>
@@ -1033,6 +1037,10 @@ int HomardDriver::ExecuteHomard()
   {
     commande = _HOMARD_Exec.c_str() ;
     if ( _NomFichierDonn != "" ) { commande += " < " + _NomFichierDonn ; }
+#if defined(__APPLE__)
+    // system() runs /bin/sh, which loses DYLD_LIBRARY_PATH (SIP): set it again for HOMARD
+    commande = SMESHUtils::DyldEnvPrefix() + commande ;
+#endif
     codret = system(commande.c_str());
     if ( codret != 0) { MESSAGE ( "Erreur en executant HOMARD : " << codret ); };
     _NomFichierDonn = "" ;

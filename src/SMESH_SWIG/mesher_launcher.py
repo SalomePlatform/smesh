@@ -28,7 +28,14 @@ import subprocess as sp
 
 from argparse import ArgumentParser
 
-import pylauncher
+if sys.platform != 'darwin':
+    import pydefx
+    import pylauncher
+else:
+    # macOS: these modules are only needed by --method=cluster. Imported here,
+    # a missing YDEFX (pydefx) or a pylauncher library not found makes every
+    # local run fail before the mesher is started. Imported in main() instead.
+    pylauncher = None
 
 MESHER_HANDLED = ["NETGEN3D","NETGEN2D","NETGEN1D","NETGEN1D2D","NETGEN1D2D","GMSH3D"]
 
@@ -121,6 +128,14 @@ def run_local(args):
         new_element_file=args.new_element_file,
         log_file=path.join(path.dirname(args.shape_file), "run.log"),
         output_mesh_file=args.output_mesh_file)
+    if sys.platform == 'darwin':
+        # macOS: /bin/sh is protected by SIP, dyld removes DYLD_* when it starts,
+        # so the runner would not find its libraries. An assignment written in
+        # the command line is set again by the shell for the runner.
+        from shlex import quote
+        dyld_path = environ.get("DYLD_LIBRARY_PATH", "")
+        if dyld_path:
+            cmd = "DYLD_LIBRARY_PATH={} {}".format(quote(dyld_path), cmd)
     sp.check_output(cmd, shell=True, cwd=path.dirname(args.shape_file))
 
 def run_pylauncher(args):
@@ -317,6 +332,10 @@ def main():
     if args.method == "local":
         run_local(args)
     elif args.method == "cluster":
+        if sys.platform == 'darwin':
+            global pylauncher
+            import pydefx
+            from salome.kernel import pylauncher
         run_pylauncher(args)
     else:
         raise Exception("Unknown method {}".format(args.method))

@@ -37,6 +37,9 @@
 #include <memory>
 #include <mutex>
 #include <thread>
+#if defined(__APPLE__)
+#include "SMESH_AppleUtils.hxx"
+#endif
 
 // SMESH
 #include "SMESH_StdMeshers.hxx"
@@ -516,12 +519,47 @@ namespace Cartesian3D
   };
 
   // Implement parallel computation of Hexa with c++ thread implementation
+#if defined(__APPLE__)
+  // macOS: std::thread gets the 512 KB default stack of macOS, too small for the
+  // computation of hexahedra. Same distribution of the tasks as parallel_for()
+  // below, in threads with a Linux-like stack.
+  template<typename Iterator, class Function>
+  void parallel_for_apple(const Iterator& first, const Iterator& last, Function& f, const unsigned int nthreads)
+  {
+    const unsigned int numTasksTotal = last - first;
+    const unsigned int nbThreads     = std::min( nthreads, numTasksTotal );
+    if ( nbThreads == 0 )
+      return;
+    const unsigned int numTasksInThread = numTasksTotal / nbThreads;
+    const unsigned int remainder        = numTasksTotal % nbThreads;
+
+    std::vector< SMESHUtils::AppleThread > threads;
+    threads.reserve( nbThreads );
+    Iterator it = first;
+    for ( unsigned int i = 0; i < nbThreads; ++i )
+    {
+      Iterator curLast = it + ( numTasksInThread + ( i < remainder ? 1 : 0 ));
+      threads.emplace_back( [it, curLast, &f]() { std::for_each( it, curLast, f ); } );
+      it = curLast;
+    }
+    for ( SMESHUtils::AppleThread& t : threads )
+      t.join();
+
+    MESSAGE("Parallel computation was finished successfully");
+  }
+#endif
+
   template<typename Iterator, class Function>
   void parallel_for(const Iterator& first, const Iterator& last, Function&& f, const unsigned int nthreads = 1)
   {
     MESSAGE("Start parallel computation of Hexa with c++ threads...");
 
     assert(nthreads > 0);
+
+#if defined(__APPLE__)
+    parallel_for_apple( first, last, f, nthreads );
+    return;
+#endif
 
     const unsigned int numTasksTotal = last - first;
     std::vector<std::thread> threads;

@@ -525,6 +525,16 @@ void SMDS_NodeFactory::SetShapeDim( int shapeID, int dim )
  */
 //================================================================================
 
+#if defined(__APPLE__)
+// SMDS_ElementChunk::Element() and Index() walk the arrays of SMDS_MeshNode and
+// SMDS_MeshCell through a SMDS_MeshElement*: this only works if the derived
+// classes add no data member. Fail at compile time if that ever changes.
+static_assert( sizeof( SMDS_MeshNode ) == sizeof( SMDS_MeshElement ),
+               "SMDS_MeshNode must have the size of SMDS_MeshElement (see SMDS_ElementChunk)" );
+static_assert( sizeof( SMDS_MeshCell ) == sizeof( SMDS_MeshElement ),
+               "SMDS_MeshCell must have the size of SMDS_MeshElement (see SMDS_ElementChunk)" );
+#endif
+
 SMDS_ElementChunk::SMDS_ElementChunk( SMDS_ElementFactory* factory, smIdType id0 ):
   myFactory( factory ),
   my1stID( id0 )//,
@@ -532,6 +542,9 @@ SMDS_ElementChunk::SMDS_ElementChunk( SMDS_ElementFactory* factory, smIdType id0
   // myMinSubID( std::numeric_limits<int>::max() ),
   // myMaxSubID( 0 )
 {
+#if defined(__APPLE__)
+  myElements = 0; // a chunk without factory must not hold a garbage pointer
+#endif
   if ( !myFactory )
     return;
   if ( myFactory->myIsNodal )
