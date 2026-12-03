@@ -29,12 +29,11 @@ import subprocess as sp
 from argparse import ArgumentParser
 
 if sys.platform != 'darwin':
-    import pydefx
     import pylauncher
 else:
-    # macOS: these modules are only needed by --method=cluster. Imported here,
-    # a missing YDEFX (pydefx) or a pylauncher library not found makes every
-    # local run fail before the mesher is started. Imported in main() instead.
+    # macOS: pylauncher is only needed by --method=cluster. Imported here, a
+    # pylauncher library not found makes every local run fail before the
+    # mesher is started. Imported in main() instead.
     pylauncher = None
 
 MESHER_HANDLED = ["NETGEN3D","NETGEN2D","NETGEN1D","NETGEN1D2D","NETGEN1D2D","GMSH3D"]
@@ -334,8 +333,7 @@ def main():
     elif args.method == "cluster":
         if sys.platform == 'darwin':
             global pylauncher
-            import pydefx
-            from salome.kernel import pylauncher
+            import pylauncher
         run_pylauncher(args)
     else:
         raise Exception("Unknown method {}".format(args.method))
