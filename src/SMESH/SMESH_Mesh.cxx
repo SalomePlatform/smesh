@@ -227,6 +227,12 @@ SMESH_Mesh::~SMESH_Mesh()
   _callUp = 0;
 
   if ( _meshDS ) {
+#if defined(__APPLE__)
+    // macOS: delete _meshDS synchronously. A detached thread may still be
+    // running when the process exits (static destructors, unloaded plugins)
+    // and it gets the 512 KB default stack of macOS.
+    deleteMeshDS( _meshDS );
+#else
     // delete _meshDS, in a thread in order not to block closing a study with large meshes
 #ifndef WIN32
     boost::thread aThread(boost::bind( & deleteMeshDS, _meshDS ));
@@ -234,6 +240,7 @@ SMESH_Mesh::~SMESH_Mesh()
     pthread_t thread;
     int result=pthread_create(&thread, NULL, deleteMeshDS, (void*)_meshDS);
 #endif
+#endif // __APPLE__
   }
 }
 

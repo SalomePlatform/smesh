@@ -33,6 +33,49 @@
 #include <boost/asio.hpp>
 #endif
 
+#if defined(__APPLE__)
+#include "SMESH_AppleUtils.hxx"
+#include <vector>
+
+//================================================================================
+/*!
+ * \brief macOS replacement of boost::asio::thread_pool whose threads get a
+ *        Linux-like stack (boost::asio::thread_pool uses the 512 KB default
+ *        stack of macOS, too small for the meshing algorithms).
+ *        Used like boost::asio::thread_pool: boost::asio::post( pool, task ), join().
+ */
+//================================================================================
+
+class SMESH_AppleThreadPool : public boost::asio::io_context
+{
+ public:
+  explicit SMESH_AppleThreadPool( int nbThreads )
+    : _work( boost::asio::make_work_guard( *this ))
+  {
+    if ( nbThreads < 1 )
+      nbThreads = 1;
+    _threads.reserve( nbThreads );
+    for ( int i = 0; i < nbThreads; ++i )
+      _threads.emplace_back( [this]() { this->run(); } );
+  }
+  ~SMESH_AppleThreadPool()
+  {
+    stop(); // like ~thread_pool(): unfinished tasks are abandoned
+    join();
+  }
+  //! wait for all posted tasks to be done (like boost::asio::thread_pool::join())
+  void join()
+  {
+    _work.reset();
+    for ( SMESHUtils::AppleThread& t : _threads )
+      t.join();
+  }
+ private:
+  boost::asio::executor_work_guard< boost::asio::io_context::executor_type > _work;
+  std::vector< SMESHUtils::AppleThread >                                     _threads;
+};
+#endif
+
 #include "SMESH_Gen.hxx"
 #include "SMESH_subMesh.hxx"
 #ifdef WIN32
@@ -60,6 +103,11 @@ class SMESH_EXPORT SMESH_ParallelMesh: public SMESH_Mesh
   #endif
 
   // Thread Pool
+#if defined(__APPLE__)
+  void InitPoolThreads() {_pool = new SMESH_AppleThreadPool(GetPoolNbThreads());};
+  SMESH_AppleThreadPool* GetPool() {return _pool;};
+  void DeletePoolThreads() {delete _pool;};
+#else
 #ifndef WIN32
   void InitPoolThreads() {_pool = new boost::asio::thread_pool(GetPoolNbThreads());};
   boost::asio::thread_pool* GetPool() {return _pool;};
@@ -69,6 +117,7 @@ class SMESH_EXPORT SMESH_ParallelMesh: public SMESH_Mesh
   void* GetPool() {return NULL;};
   void DeletePoolThreads(){};
 #endif
+#endif // __APPLE__
 
   int GetPoolNbThreads();
 
@@ -135,7 +184,11 @@ class SMESH_EXPORT SMESH_ParallelMesh: public SMESH_Mesh
 #ifndef WIN32
   boost::mutex _my_lock;
   // thread pool for computation
+#if defined(__APPLE__)
+  SMESH_AppleThreadPool *        _pool = nullptr;
+#else
   boost::asio::thread_pool *     _pool = nullptr;
+#endif
 #endif
   boost::filesystem::path tmp_folder;
   int _method = ParallelismMethod::MultiThread;

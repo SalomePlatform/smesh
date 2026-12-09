@@ -1064,6 +1064,9 @@ std::string MgAdapt::getCommandToRun()
 #elif !defined(__APPLE__)
 #include <sys/sysinfo.h>
 #endif
+#if defined(__APPLE__)
+#include "SMESH_AppleUtils.hxx"
+#endif
 
 double MgAdapt::defaultMaximumMemory()
 {
@@ -1085,6 +1088,11 @@ double MgAdapt::defaultMaximumMemory()
     long ramMB = si.totalram * si.mem_unit / 1024 / 1024;
     return ( 0.7 * double( ramMB ));
   }
+#endif
+#if defined(__APPLE__)
+  const int64_t totalRAM = SMESHUtils::AppleTotalRAM();
+  if ( totalRAM > 0 )
+    return ( 0.7 * double( totalRAM / 1024 / 1024 ));
 #endif
   return 1024;
 }

@@ -86,7 +86,13 @@ SMESHHOMARD::HOMARD_Gen_ptr SMESH_Gen_i::CreateHOMARD_ADAPT()
   }
   else {
     std::string homard_exec = getenv("HOMARD_ROOT_DIR");
+#if defined(__APPLE__)
+    // bin/salome/homard is the HOMARD stubs package on macOS (case-insensitive
+    // file system): the executable is installed as homard.exe
+    homard_exec += "/bin/salome/homard.exe";
+#else
     homard_exec += "/bin/salome/homard";
+#endif
     if (!SMESH_File(homard_exec).exists())
       THROW_SALOME_CORBA_EXCEPTION("HOMARD module is not built", SALOME::INTERNAL_ERROR);
   }

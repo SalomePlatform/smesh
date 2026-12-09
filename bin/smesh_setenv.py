@@ -66,6 +66,9 @@ def set_env(args):
                     add_path(osp.join(plugin_root, 'bin', salome_subdir), 'PATH')
                     add_path(osp.join(plugin_root, get_lib_dir(), salome_subdir), 'PATH' \
                                  if sys.platform == 'win32' else 'LD_LIBRARY_PATH')
+                    if sys.platform == 'darwin':
+                        # macOS: dyld reads DYLD_LIBRARY_PATH, not LD_LIBRARY_PATH
+                        add_path(osp.join(plugin_root, get_lib_dir(), salome_subdir), 'DYLD_LIBRARY_PATH')
                     add_path(osp.join(plugin_root, 'bin', salome_subdir), 'PYTHONPATH')
                     add_path(osp.join(plugin_root, get_lib_dir(), salome_subdir), 'PYTHONPATH')
                     add_path(osp.join(plugin_root, get_lib_dir(), py_version, 'site-packages',

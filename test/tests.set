@@ -28,7 +28,6 @@ SET(SMESH_WITH_SHAPER
   doublenodes_polyhedra.py
   test_vlapi_growthlayer.py
   shaper_smesh_groups_without_session.py
-  SMESH_controls_3D_warping.py
   test_vlapi_shrinkgeometry.py
   basic_shaper_smesh_without_session.py
   body_fitting_viscous_layer_cylinder.py
@@ -40,6 +39,7 @@ SET(SMESH_WITH_MG
   blocFissure_04_without_session.py
   blocFissure_05_without_session.py
   blocFissure_06_without_session.py
+  SMESH_controls_3D_warping.py
   test_import_1D2D_with_tetras_and_pyras.py
   test_smeshplugins.py
   split_overconstrained_box.py

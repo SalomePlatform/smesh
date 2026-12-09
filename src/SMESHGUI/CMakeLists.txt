@@ -72,6 +72,8 @@ SET(_link_LIBRARIES
   ${GEOM_GEOMBase}
   ${GEOM_GEOMFiltersSelection}
   ${GEOM_GEOMObject}
+  ${QWT_LIBRARY}
+  ${MEDFILE_C_LIBRARIES}
   SMESHFiltersSelection
   SMDS
   SMESHControls

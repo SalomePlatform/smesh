@@ -72,6 +72,11 @@ SET(SMESHUtils_HEADERS
   SMESH_RegularGridTemplate.hxx
   )
 
+IF(APPLE)
+  # macOS-only helpers (included by the installed SMESH_ParallelMesh.hxx)
+  LIST(APPEND SMESHUtils_HEADERS SMESH_AppleUtils.hxx)
+ENDIF()
+
 # --- sources ---
 
 # sources / static

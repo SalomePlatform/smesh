@@ -105,6 +105,9 @@
 #if !defined WIN32 && !defined __APPLE__
 #include <sys/sysinfo.h>
 #endif
+#if defined(__APPLE__)
+#include "SMESH_AppleUtils.hxx"
+#endif
 
 #define SPACING 6
 #define MARGIN  11
@@ -773,6 +776,11 @@ SMESHGUI_ComputeDlg_QThread::SMESHGUI_ComputeDlg_QThread(SMESH::SMESH_Gen_var ge
   myGen = gen;
   myMesh = mesh;
   myMainShape = mainShape;
+#if defined(__APPLE__)
+  // The default stack of a secondary thread is 512 KB on macOS (8 MB on Linux),
+  // too small for the meshing algorithms run by Compute() in embedded mode
+  setStackSize( (uint) SMESHUtils::AppleThreadStackSize() );
+#endif
 }
 
 void SMESHGUI_ComputeDlg_QThread::run()
@@ -821,6 +829,10 @@ SMESHGUI_ComputeDlg_QThreadQDialog(QWidget             * parent,
   QLabel * freeRAMName = new QLabel(tr("SMESH_FREERAM"), this );
   freeRAMLabel = new QLabel("", this );
 #endif
+#if defined(__APPLE__)
+  QLabel * freeRAMName = new QLabel(tr("SMESH_FREERAM"), this );
+  freeRAMLabel = new QLabel("", this );
+#endif
   progressBar  = new QProgressBar(this);
   progressBar->setMinimum( 0 );
   progressBar->setMaximum( 1000 );
@@ -834,6 +846,10 @@ SMESHGUI_ComputeDlg_QThreadQDialog(QWidget             * parent,
   layout->addWidget(nbElemsName,  row,   0);
   layout->addWidget(nbElemsLabel, row++, 1);
 #if !defined WIN32 && !defined __APPLE__
+  layout->addWidget(freeRAMName,  row,   0);
+  layout->addWidget(freeRAMLabel, row++, 1);
+#endif
+#if defined(__APPLE__)
   layout->addWidget(freeRAMName,  row,   0);
   layout->addWidget(freeRAMLabel, row++, 1);
 #endif
@@ -881,6 +897,13 @@ void SMESHGUI_ComputeDlg_QThreadQDialog::timerEvent(QTimerEvent *event)
     else
       freeRAMLabel->setText( tr("SMESH_GIGABYTE").arg
                              ( si.freeram * si.mem_unit /1024./1024./1024., 0, 'f', 2 ));
+#endif
+#if defined(__APPLE__)
+    const double freeRAM = (double) SMESHUtils::AppleFreeRAM();
+    if ( freeRAM < 0 )
+      freeRAMLabel->setText("");
+    else
+      freeRAMLabel->setText( tr("SMESH_GIGABYTE").arg( freeRAM /1024./1024./1024., 0, 'f', 2 ));
 #endif
   }
   event->accept();

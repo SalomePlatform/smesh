@@ -24,6 +24,10 @@
 #include <Utils_SALOME_Exception.hxx>
 #include <utilities.h>
 
+#if defined(__APPLE__)
+#include "SMESH_AppleUtils.hxx"
+#endif
+
 #include <iostream>
 #include <sstream>
 #include <cstdlib>
@@ -477,7 +481,13 @@ HomardDriver::HomardDriver(const std::string siter, const std::string siterp1):
   dir += "/bin/salome";
   MESSAGE("dir ="<<dir);
   // L'executable HOMARD
+#if defined(__APPLE__)
+  // bin/salome/homard is the HOMARD stubs package on macOS (case-insensitive
+  // file system): the executable is installed as homard.exe
+  std::string executable = "homard.exe";
+#else
   std::string executable = "homard";
+#endif
   MESSAGE("executable ="<<executable);
   // Memorisation du nom complet de l'executable HOMARD
   _HOMARD_Exec = dir + "/" + executable ;
@@ -1033,6 +1043,10 @@ int HomardDriver::ExecuteHomard()
   {
     commande = _HOMARD_Exec.c_str() ;
     if ( _NomFichierDonn != "" ) { commande += " < " + _NomFichierDonn ; }
+#if defined(__APPLE__)
+    // system() runs /bin/sh, which loses DYLD_LIBRARY_PATH (SIP): set it again for HOMARD
+    commande = SMESHUtils::DyldEnvPrefix() + commande ;
+#endif
     codret = system(commande.c_str());
     if ( codret != 0) { MESSAGE ( "Erreur en executant HOMARD : " << codret ); };
     _NomFichierDonn = "" ;
